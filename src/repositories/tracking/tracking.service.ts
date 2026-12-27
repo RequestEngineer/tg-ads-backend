@@ -23,6 +23,7 @@ export class TrackingService {
                 select: `ad, action, userid, platform, count(*) AS total`,
                 groupBy: 'ad, action, userid, platform'
             });
+            if (chdata.length === 0) return {};
             const chKeys = chdata.map(row => `${row.ad}:${row.action}:${row.userid}:${row.platform}`);
             const chData = chdata.map(row => row.total);
             await this.redisService.setData(chKeys, chData);

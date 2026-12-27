@@ -13,7 +13,7 @@ export class BullmqService {
         @Inject(TrackingService) private readonly trackingService: TrackingService
     ) {
         this.connection = {
-            host: '192.168.32.1',
+            host: process.env.REDIS_HOST || '127.0.0.1',
             port: parseInt(process.env.REDIS_PORT || '6379'),
         };
         this.queue = new Queue(queueName, {

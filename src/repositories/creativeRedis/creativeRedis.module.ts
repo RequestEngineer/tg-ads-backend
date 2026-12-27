@@ -5,9 +5,12 @@ import Redis from "ioredis";
 
 config()
 
+const creativeUrl = process.env.REDIS_CREATIVE;
+if (!creativeUrl) throw new Error('REDIS_CREATIVE is required');
+
 const redisProvider2 = {
     provide: 'creative',
-    useFactory: () => new Redis('redis://default:Zl2L9mjZavdR6yPpqGh3v6qlI0KDwDLQ@redis-10699.c300.eu-central-1-1.ec2.redns.redis-cloud.com:10699'),
+    useFactory: () => new Redis(creativeUrl),
 };
 
 @Module({
@@ -15,7 +18,7 @@ const redisProvider2 = {
     imports: [RedisModule.forRootAsync({
         useFactory: ()=> ({
             type: 'single',
-            url: `redis://default:Zl2L9mjZavdR6yPpqGh3v6qlI0KDwDLQ@redis-10699.c300.eu-central-1-1.ec2.redns.redis-cloud.com:10699`,
+            url: creativeUrl,
         })
         // url: `statsRedis://${process.env.REDIS_USERNAME}:${process.env.REDIS_PASSWORD}@${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`
     })],
